@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cf-outlines",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-06-23",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": {
+		"enabled": true
+	},
+	"vars": {
+		// CORS allow-origin for the frontend. Set to your GitHub Pages origin,
+		// e.g. "https://<user>.github.io". Use "*" only for local testing.
+		"ALLOWED_ORIGIN": "*"
+		// ACCESS_TOKEN: set as a secret instead of a var:
+		//   npx wrangler secret put ACCESS_TOKEN
+		// (or add it here as a plaintext var for local-only configs; do NOT commit).
+	},
+	// KV namespace holding the article JSON documents.
+	// Create with: npx wrangler kv namespace create ARTICLES
+	"kv_namespaces": [
+		{
+			"binding": "ARTICLES",
+			"id": "REPLACE_WITH_KV_NAMESPACE_ID"
+		}
+	]
+	// Note: this is an API-only Worker. The frontend is deployed separately to
+	// GitHub Pages. To instead bundle the SPA with the Worker, build the
+	// frontend and add:
+	//   "assets": { "directory": "./dist", "binding": "ASSETS",
+	//               "not_found_handling": "single-page-application" }
+}

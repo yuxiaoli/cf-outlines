@@ -1,0 +1,81 @@
+{
+  "title": "The Rise of AI-Powered IDEs",
+  "topic": "Artificial Intelligence in Software Engineering",
+  "style": "Technical but accessible, focused on productivity",
+  "language": "en",
+  "author": "Trae Assistant",
+  "audience": "Software Developers and Tech Leads",
+  "date": "2023-10-27",
+  "description": "An in-depth look at how AI agents are transforming the coding experience.",
+  "numTokens": {
+    "expected": 2000,
+    "actual": 0
+  },
+  "paragraphs": [
+    {
+      "id": "intro",
+      "heading": "Introduction",
+      "topic": "Evolution of coding tools",
+      "style": "Engaging and historical context",
+      "description": "Brief history from text editors to AI IDEs.",
+      "numTokens": {
+        "expected": 300
+      },
+      "output": {
+        "format": "markdown",
+        "content": ""
+      }
+    },
+    {
+      "id": "core-concepts",
+      "heading": "Core Concepts of AI Assistants",
+      "topic": "Technical underpinnings",
+      "numTokens": {
+        "expected": 1000
+      },
+      "paragraphs": [
+        {
+          "id": "context-awareness",
+          "heading": "Context Awareness",
+          "topic": "Understanding the codebase",
+          "description": "How RAG and embeddings help AI understand project context.",
+          "numTokens": {
+            "expected": 400
+          },
+          "output": {
+            "format": "markdown"
+          }
+        },
+        {
+          "id": "agentic-behavior",
+          "heading": "Agentic Behavior",
+          "topic": "Autonomous actions",
+          "description": "Moving beyond chat to file editing and command execution.",
+          "numTokens": {
+            "expected": 400
+          },
+          "output": {
+            "format": "markdown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "heading": "Conclusion",
+      "topic": "Future outlook",
+      "style": "Inspiring and summary",
+      "numTokens": {
+        "expected": 200
+      },
+      "output": {
+        "format": "markdown"
+      }
+    }
+  ],
+  "references": [
+    "https://example.com/ai-ide-trends",
+    "https://github.com/features/copilot"
+  ],
+  "notes": "Ensure to mention privacy implications in the core concepts section."
+}

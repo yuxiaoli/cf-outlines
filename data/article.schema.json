@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Article",
+  "description": "Represents the full article structure",
+  "type": "object",
+  "properties": {
+    "paragraphs": {
+      "type": "array",
+      "description": "List of top-level paragraphs/sections",
+      "items": {
+        "$ref": "#/definitions/Paragraph"
+      }
+    },
+    "topic": {
+      "type": "string",
+      "description": "Main Topic/Theme of the article (主题)"
+    },
+    "style": {
+      "type": "string",
+      "description": "Global style settings (风格)"
+    },
+    "numTokens": {
+      "$ref": "#/definitions/TokenStats",
+      "description": "Token usage statistics for the whole article"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Global prompt context"
+    },
+    "language": {
+      "type": "string",
+      "description": "Language code, defaults to \"en\"",
+      "default": "en"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": ["paragraphs"],
+  "definitions": {
+    "TokenStats": {
+      "type": "object",
+      "description": "Token statistics for tracking expected vs actual token usage",
+      "properties": {
+        "expected": {
+          "type": "number"
+        },
+        "actual": {
+          "type": "number"
+        }
+      }
+    },
+    "ParagraphOutput": {
+      "type": "object",
+      "description": "Output configuration and content for a paragraph",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "enum": ["markdown", "text"],
+          "default": "markdown"
+        }
+      },
+      "required": ["format"]
+    },
+    "Paragraph": {
+      "type": "object",
+      "description": "Represents a single paragraph or section in the article. Can contain nested paragraphs.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "type": "array",
+          "description": "List of nested paragraphs/sub-sections",
+          "items": {
+            "$ref": "#/definitions/Paragraph"
+          }
+        },
+        "topic": {
+          "type": "string",
+          "description": "Topic/Theme of the paragraph (主题)"
+        },
+        "style": {
+          "type": "string",
+          "description": "Style requirements, e.g., consistency (风格：连贯性要求). Note: Paragraph style overwrites Article style."
+        },
+        "numTokens": {
+          "$ref": "#/definitions/TokenStats",
+          "description": "Token usage statistics"
+        },
+        "heading": {
+          "type": "string",
+          "description": "Section heading"
+        },
+        "description": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Prompt used to generate this paragraph"
+        },
+        "output": {
+          "$ref": "#/definitions/ParagraphOutput",
+          "description": "Output content and format"
+        },
+        "references": {
+          "type": "array",
+          "description": "List of references used in this paragraph",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes"
+        }
+      },
+      "required": ["id"]
+    }
+  }
+}

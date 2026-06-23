@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+dist/
+temp/
+logs/
+*.log
+.DS_Store
+
+# Contains plaintext ACCESS_TOKEN and account-specific KV ids. Use wrangler.jsonc.example as a template.
+wrangler.jsonc
+
+refs/
+prompts/
