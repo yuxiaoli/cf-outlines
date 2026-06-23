@@ -17,7 +17,7 @@ import ParagraphEditor from '@/components/ParagraphEditor.vue'
 import AceContentEditor from '@/components/AceContentEditor.vue'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 import JsonViewDialog from '@/components/JsonViewDialog.vue'
-import type { Paragraph } from '@/types/article'
+import type { Article, Paragraph } from '@/types/article'
 import { newParagraph } from '@/types/article'
 import {
   state,
@@ -28,6 +28,7 @@ import {
   canRedo,
   load,
   save,
+  setArticle,
   busy,
   status,
   isDirty,
@@ -76,6 +77,12 @@ function saveAceContent(content: string) {
 function patchMeta(part: Partial<typeof state.article>) {
   commit()
   Object.assign(state.article, part)
+}
+
+function applyJson(article: Article) {
+  commit()
+  setArticle(article, { resetHistory: false })
+  selectedId.value = null
 }
 
 const errorMsg = ref('')
@@ -243,6 +250,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
       @save="saveAceContent"
     />
     <SettingsDialog v-model:open="showSettings" />
-    <JsonViewDialog v-model:open="showJson" :article="state.article" />
+    <JsonViewDialog v-model:open="showJson" :article="state.article" @apply="applyJson" />
   </div>
 </template>
